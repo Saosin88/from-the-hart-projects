@@ -28,7 +28,7 @@ The From The Hart Projects API provides endpoints for managing and displaying pr
 
 ## 📋 Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (v22 or higher)
 - npm or yarn
 - Docker (for containerized deployment)
 - AWS CLI (for Lambda deployment)

@@ -65,6 +65,19 @@ const projectRoutes = async (
   });
 
   fastify.get("/github/:username", {
+    onResponse: async (request, reply) => {
+      if (reply.elapsedTime >= 500) {
+        request.log.warn(
+          {
+            datasource: "github",
+            operation: "list_user_repos",
+            duration_ms: Math.round(reply.elapsedTime),
+            wall_clock: new Date().toISOString(),
+          },
+          "slow datasource call"
+        );
+      }
+    },
     schema: {
       description: "Get public GitHub repositories for a given username.",
       summary: "List GitHub repositories by username",
